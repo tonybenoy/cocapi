@@ -57,6 +57,9 @@ cocapi search "war" --min-level 10 --war-frequency always    # Advanced search
 ```bash
 cocapi player "#900PUCPV"                    # Player info
 cocapi verify-token "#900PUCPV" "abc123"     # Verify in-game token
+cocapi battlelog "#900PUCPV"                 # Recent battles
+cocapi league-history "#900PUCPV"            # Ranked league history
+cocapi league-group "#GROUPTAG" SEASON_ID --player "#900PUCPV"  # Ranked league group
 ```
 
 ### Locations & Rankings

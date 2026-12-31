@@ -131,6 +131,22 @@ class EndpointTester:
             "test_token",
         )
 
+        self.test("player_battlelog", self.api.player_battlelog, self.player_tag)
+        self.test(
+            "player_league_history", self.api.player_league_history, self.player_tag
+        )
+        player = self.results.get("players")
+        if isinstance(player, dict) and player.get("currentLeagueGroupTag"):
+            self.test(
+                "league_group",
+                self.api.league_group,
+                player["currentLeagueGroupTag"],
+                player["currentLeagueSeasonId"],
+                self.player_tag,
+            )
+        else:
+            self.skip("league_group", "player is not in a ranked league group")
+
         # --- LOCATIONS ---
         print("\n--- Locations ---")
         self.test("location", self.api.location, {"limit": 2})

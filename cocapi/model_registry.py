@@ -13,6 +13,7 @@ try:
     from pydantic import BaseModel
 
     from .schemas import (
+        BattleLogEntry,
         BuilderBaseLeague,
         CapitalLeague,
         Clan,
@@ -28,7 +29,9 @@ try:
         GoldPassSeason,
         Label,
         League,
+        LeagueGroup,
         LeagueSeason,
+        LeagueSeasonResult,
         LeagueTier,
         Location,
         Player,
@@ -64,6 +67,9 @@ if SCHEMAS_AVAILABLE:
         # --- Players ---
         (rf"^/players/{_TAG}$", Player, False),
         (rf"^/players/{_TAG}/verifytoken$", VerifyTokenResponse, False),
+        (rf"^/players/{_TAG}/battlelog$", BattleLogEntry, True),
+        (rf"^/players/{_TAG}/leaguehistory$", LeagueSeasonResult, True),
+        (rf"^/leaguegroup/{_TAG}/{_ID}$", LeagueGroup, False),
         # --- Locations ---
         (r"^/locations$", Location, True),
         (rf"^/locations/{_ID}$", Location, False),

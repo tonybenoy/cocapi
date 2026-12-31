@@ -321,6 +321,92 @@ class Player(BaseModel):
     heroEquipment: list[HeroEquipment] = []
     spells: list[Spell] = []
     playerHouse: PlayerHouse | None = None
+    currentLeagueGroupTag: str | None = None
+    currentLeagueSeasonId: int | None = None
+    previousLeagueGroupTag: str | None = None
+    previousLeagueSeasonId: int | None = None
+
+
+class LootEntry(BaseModel):
+    """An amount of one resource in a battle log entry."""
+
+    model_config = ConfigDict(extra="allow")
+
+    name: str | None = None
+    amount: int | None = None
+
+
+class BattleLogEntry(BaseModel):
+    """One battle from ``/players/{tag}/battlelog``."""
+
+    model_config = ConfigDict(extra="allow")
+
+    battleType: str | None = None
+    attack: bool | None = None
+    armyShareCode: str | None = None
+    opponentPlayerTag: str | None = None
+    stars: int | None = None
+    destructionPercentage: int | None = None
+    lootedResources: list[LootEntry] = []
+    extraLootedResources: list[LootEntry] = []
+    availableLoot: list[LootEntry] = []
+
+
+class LeagueSeasonResult(BaseModel):
+    """One ranked season from ``/players/{tag}/leaguehistory``."""
+
+    model_config = ConfigDict(extra="allow")
+
+    leagueSeasonId: int | None = None
+    leagueTrophies: int | None = None
+    leagueTierId: int | None = None
+    placement: int | None = None
+    attackWins: int | None = None
+    attackLosses: int | None = None
+    attackStars: int | None = None
+    defenseWins: int | None = None
+    defenseLosses: int | None = None
+    defenseStars: int | None = None
+    maxBattles: int | None = None
+
+
+class LeagueGroupMember(BaseModel):
+    """A player's standing within a ranked league group."""
+
+    model_config = ConfigDict(extra="allow")
+
+    playerTag: str | None = None
+    playerName: str | None = None
+    clanTag: str | None = None
+    clanName: str | None = None
+    leagueTrophies: int | None = None
+    attackWinCount: int | None = None
+    attackLoseCount: int | None = None
+    defenseWinCount: int | None = None
+    defenseLoseCount: int | None = None
+
+
+class LeagueGroupBattle(BaseModel):
+    """An attack or defense entry in a ranked league group."""
+
+    model_config = ConfigDict(extra="allow")
+
+    opponentPlayerTag: str | None = None
+    opponentName: str | None = None
+    stars: int | None = None
+    destructionPercentage: int | None = None
+    trophies: int | None = None
+    creationTime: str | None = None
+
+
+class LeagueGroup(BaseModel):
+    """A ranked league group from ``/leaguegroup/{tag}/{seasonId}``."""
+
+    model_config = ConfigDict(extra="allow")
+
+    members: list[LeagueGroupMember] = []
+    attackLogs: list[LeagueGroupBattle] = []
+    defenseLogs: list[LeagueGroupBattle] = []
 
 
 class VerifyTokenResponse(BaseModel):

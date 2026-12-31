@@ -328,6 +328,47 @@ def cwl_war(
     _output(_get_api(token, email, password).warleague(war_tag), as_json)
 
 
+@app.command()
+def battlelog(
+    tag: str,
+    token: str | None = typer.Option(None, "--token", "-t", help=_TOKEN_HELP),
+    email: str | None = typer.Option(None, "--email", "-e", help=_EMAIL_HELP),
+    password: str | None = typer.Option(None, "--password", "-p", help=_PASSWORD_HELP),
+    as_json: bool = typer.Option(False, "--json", help=_JSON_HELP),
+) -> None:
+    """Get a player's recent battles."""
+    _output(_get_api(token, email, password).player_battlelog(tag), as_json)
+
+
+@app.command(name="league-history")
+def league_history(
+    tag: str,
+    token: str | None = typer.Option(None, "--token", "-t", help=_TOKEN_HELP),
+    email: str | None = typer.Option(None, "--email", "-e", help=_EMAIL_HELP),
+    password: str | None = typer.Option(None, "--password", "-p", help=_PASSWORD_HELP),
+    as_json: bool = typer.Option(False, "--json", help=_JSON_HELP),
+) -> None:
+    """Get a player's ranked league history."""
+    _output(_get_api(token, email, password).player_league_history(tag), as_json)
+
+
+@app.command(name="league-group")
+def league_group(
+    group_tag: str,
+    season_id: str,
+    player_tag: str | None = typer.Option(
+        None, "--player", help="Player whose battle logs to include."
+    ),
+    token: str | None = typer.Option(None, "--token", "-t", help=_TOKEN_HELP),
+    email: str | None = typer.Option(None, "--email", "-e", help=_EMAIL_HELP),
+    password: str | None = typer.Option(None, "--password", "-p", help=_PASSWORD_HELP),
+    as_json: bool = typer.Option(False, "--json", help=_JSON_HELP),
+) -> None:
+    """Get a ranked league group (for clan war leagues use 'cwl')."""
+    api = _get_api(token, email, password)
+    _output(api.league_group(group_tag, season_id, player_tag), as_json)
+
+
 @app.command(name="location")
 def location_info(
     location_id: str,

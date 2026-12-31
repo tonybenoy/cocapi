@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.2.0
+
+- **Ranked endpoints** — `player_battlelog()`, `player_league_history()` and `league_group()`, with Pydantic models and the `battlelog`, `league-history` and `league-group` CLI commands
+- `Player` model gains the current and previous league group tag and season ID fields
+
 ## v4.1.0
 
 - **Error classification** — error dicts now include `error_kind` (`maintenance`, `private_war_log`, `invalid_ip`, `not_found`, `rate_limited`, ...) and `reason` when the API provides one. `error_type` is unchanged. New typed exceptions + `raise_for_error()` for opt-in raising

@@ -34,6 +34,9 @@ All models are importable from `cocapi`:
 | `ClanMember` | Items in `clan_members()` |
 | `ClanWar` | `clan_current_war()` |
 | `ClanWarLogEntry` | Items in `clan_war_log()` |
+| `BattleLogEntry` | Items in `player_battlelog()` |
+| `LeagueSeasonResult` | Items in `player_league_history()` |
+| `LeagueGroup` | `league_group()` |
 | `ClanWarLeagueGroup` | `clan_leaguegroup()` |
 | `ClanCapitalRaidSeason` | Items in `clan_capitalraidseasons()` |
 | `GoldPassSeason` | `goldpass()` |

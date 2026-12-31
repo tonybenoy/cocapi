@@ -1,5 +1,5 @@
 """
-Clash of Clans API Wrapper - cocapi v4.0.0
+Clash of Clans API Wrapper - cocapi v4.2.0
 
 A Python wrapper for the official Clash of Clans API with enhanced features:
 - Async and sync support
@@ -99,6 +99,7 @@ try:
     from .schemas import (
         Achievement,
         BadgeUrls,
+        BattleLogEntry,
         BuilderBaseLeague,
         CapitalLeague,
         ChatLanguage,
@@ -122,9 +123,14 @@ try:
         IconUrls,
         Label,
         League,
+        LeagueGroup,
+        LeagueGroupBattle,
+        LeagueGroupMember,
         LeagueSeason,
+        LeagueSeasonResult,
         LeagueTier,
         Location,
+        LootEntry,
         Paging,
         Player,
         PlayerBuilderBaseRankingEntry,
@@ -145,7 +151,7 @@ except (ImportError, SyntaxError):
     _SCHEMAS_AVAILABLE = False
 
 # Version info
-__version__ = "4.1.0"
+__version__ = "4.2.0"
 __author__ = "Tony Benoy"
 __email__ = "me@tonybenoy.com"
 
@@ -217,6 +223,7 @@ if _SCHEMAS_AVAILABLE:
         # Response models (require pydantic)
         "Achievement",
         "BadgeUrls",
+        "BattleLogEntry",
         "BuilderBaseLeague",
         "CapitalLeague",
         "ChatLanguage",
@@ -240,9 +247,14 @@ if _SCHEMAS_AVAILABLE:
         "IconUrls",
         "Label",
         "League",
+        "LeagueGroup",
+        "LeagueGroupBattle",
+        "LeagueGroupMember",
         "LeagueSeason",
+        "LeagueSeasonResult",
         "LeagueTier",
         "Location",
+        "LootEntry",
         "Paging",
         "Player",
         "PlayerBuilderBaseRankingEntry",

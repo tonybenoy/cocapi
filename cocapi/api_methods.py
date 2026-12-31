@@ -395,3 +395,45 @@ class ApiMethods:
         return self._api_response(
             f"/locations/{str(location_id)}/rankings/capitals", params
         )
+
+    def player_battlelog(
+        self, player_tag: str
+    ) -> dict[str, Any] | Awaitable[dict[str, Any]]:
+        """Get a player's recent battles"""
+        player_tag = clean_tag(player_tag)
+        return self._api_response(
+            f"/players/%23{urllib.parse.quote(player_tag)}/battlelog"
+        )
+
+    def player_league_history(
+        self, player_tag: str
+    ) -> dict[str, Any] | Awaitable[dict[str, Any]]:
+        """Get a player's ranked league season results"""
+        player_tag = clean_tag(player_tag)
+        return self._api_response(
+            f"/players/%23{urllib.parse.quote(player_tag)}/leaguehistory"
+        )
+
+    def league_group(
+        self,
+        league_group_tag: str,
+        league_season_id: str | int,
+        player_tag: str | None = None,
+    ) -> dict[str, Any] | Awaitable[dict[str, Any]]:
+        """Get a ranked league group
+
+        This is not the clan war league group; see clan_leaguegroup().
+
+        Args:
+            league_group_tag: A player's currentLeagueGroupTag or previousLeagueGroupTag
+            league_season_id: The matching current or previous league season ID
+            player_tag: Player whose attack and defense logs to return
+        """
+        league_group_tag = clean_tag(league_group_tag)
+        params = None
+        if player_tag:
+            params = {"playerTag": f"#{clean_tag(player_tag)}"}
+        return self._api_response(
+            f"/leaguegroup/%23{urllib.parse.quote(league_group_tag)}/{league_season_id}",
+            params,
+        )
