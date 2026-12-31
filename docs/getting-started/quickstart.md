@@ -32,6 +32,22 @@ for c in results.get("items", []):
     print(f"  {c['name']} ({c['tag']})")
 ```
 
+## Ranked Battles
+
+```python
+log = api.player_battlelog("#900PUCPV")
+history = api.player_league_history("#900PUCPV")
+
+# A ranked league group is looked up with the tag and season ID from the player
+player = api.players("#900PUCPV")
+if player.get("currentLeagueGroupTag"):
+    group = api.league_group(
+        player["currentLeagueGroupTag"],
+        player["currentLeagueSeasonId"],
+        "#900PUCPV",  # whose attack and defense logs to include
+    )
+```
+
 ## Async Usage
 
 Use `async with` to enable async mode:

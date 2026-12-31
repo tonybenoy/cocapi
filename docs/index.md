@@ -20,6 +20,7 @@ A Python wrapper for the official [Clash of Clans API](https://developer.clashof
 - **Retries** — Exponential backoff on transient failures.
 - **Rate Limiting** — Async token-bucket rate limiter with burst support.
 - **Pagination & Batch** — `paginate()` iterates all pages; `batch()` fetches many resources at once.
+- **Ranked Data** — Player battle logs, league history, and ranked league groups.
 - **Event Polling** — Monitor clans, wars, and players in real time with `EventStream`.
 - **Pydantic Models** — Optional typed response models with IDE autocompletion.
 - **Middleware** — Plug in custom request/response processing.
